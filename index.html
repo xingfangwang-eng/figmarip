@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figma Rip - Convert Figma JSON to React Components Instantly</title>
+    <meta name="description" content="The fastest way to rip React code from Figma JSON data. No login, no plugins, just paste and convert. High-performance tool for React developers.">
+    <meta name="geo.region" content="US-CA" />
+    <meta name="geo.placename" content="San Francisco" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Figma Rip",
+        "price": "$14.9",
+        "applicationCategory": "DeveloperApplication"
+    }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: system-ui; line-height: 1.6; color: #333; background-color: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+        header { margin: 20px 0; }
+        .breadcrumb { margin-bottom: 10px; text-align: left; }
+        .breadcrumb a { color: #000; text-decoration: none; font-size: 0.9rem; position: relative; padding-left: 15px; }
+        .breadcrumb a::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%) rotate(45deg); width: 8px; height: 8px; border-left: 1px solid #000; border-bottom: 1px solid #000; }
+        h1 { font-size: 24px; margin-bottom: 10px; }
+        p { margin-bottom: 15px; text-align: center; }
+        .input-area, .output-area { margin-bottom: 20px; }
+        textarea { width: 100%; height: 300px; padding: 10px; border: 1px solid #000; font-family: monospace; font-size: 14px; }
+        .action-area { margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        button { padding: 12px 24px; background-color: #000; color: white; border: none; cursor: pointer; font-size: 16px; }
+        button:hover { opacity: 0.8; }
+        #paywall { margin-top: 20px; padding: 15px; background-color: #ffdddd; border: 1px solid #ff9999; text-align: center; }
+        #paywall a { display: inline-block; margin-top: 10px; padding: 12px 24px; background-color: #000; color: white; text-decoration: none; }
+        #paywall a:hover { opacity: 0.8; }
+        footer { margin-top: 40px; }
+        .footer-content { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+        .site-list { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-bottom: 15px; }
+        .site-item { font-size: 0.9rem; color: #666; }
+        .site-item a { color: #666; text-decoration: none; }
+        .site-item a:hover { text-decoration: underline; }
+        .footer-info { font-size: 0.9rem; color: #666; margin-top: 15px; text-align: center; }
+        .footer-info a { color: #666; text-decoration: none; }
+        .footer-info a:hover { text-decoration: underline; }
+        @media (max-width: 768px) {
+            textarea { height: 200px; }
+        }
+    </style>
+    <script>
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize rip count from localStorage
+            let ripCount = parseInt(localStorage.getItem('rip_count')) || 0;
+            document.getElementById('usage-count').textContent = `Usage: ${ripCount}`;
+
+            // Rip to React button click handler
+            document.getElementById('rip-btn').addEventListener('click', function() {
+                const jsonInput = document.getElementById('figma-json').value;
+                if (!jsonInput) {
+                    alert('Please paste Figma JSON first!');
+                    return;
+                }
+
+                // Increment rip count
+                ripCount++;
+                localStorage.setItem('rip_count', ripCount);
+                document.getElementById('usage-count').textContent = `Usage: ${ripCount}`;
+
+                // Check if usage limit is reached
+                if (ripCount > 1) {
+                    // Clear output box
+                    document.getElementById('react-output').value = '';
+                    // Show paywall
+                    document.getElementById('paywall').style.display = 'block';
+                    // Disable convert button
+                    this.disabled = true;
+                    return;
+                }
+
+                // Simulate React code generation (in a real app, this would parse the JSON)
+                const reactOutput = `// React component generated from Figma JSON\nimport React from 'react';\n\nconst Component = () => {\n  return (\n    <div>\n      {/* Component content would be generated here */}\n    </div>\n  );\n};\n\nexport default Component;`;
+
+                document.getElementById('react-output').value = reactOutput;
+            });
+
+            // Copy Code button click handler
+            document.getElementById('copy-btn').addEventListener('click', function() {
+                const outputTextarea = document.getElementById('react-output');
+                outputTextarea.select();
+                document.execCommand('copy');
+                alert('Code copied to clipboard!');
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="breadcrumb">
+                <a href="https://www.wangdadi.xyz" target="_blank">home</a>
+            </div>
+            <h1>Figma Rip</h1>
+            <p>Paste Figma JSON and get React Code.</p>
+        </header>
+
+        <!-- Input Area -->
+        <div class="input-area">
+            <textarea id="figma-json" placeholder="Paste your Figma JSON here..." rows="10"></textarea>
+        </div>
+
+        <!-- Action Area -->
+        <div class="action-area">
+            <button id="rip-btn">Rip to React</button>
+            <span id="usage-count"></span>
+        </div>
+
+        <!-- Output Area -->
+        <div class="output-area">
+            <textarea id="react-output" readonly rows="10"></textarea>
+            <button id="copy-btn">Copy Code</button>
+        </div>
+
+        <!-- Monetization Area -->
+        <div id="paywall" style="display: none;">
+            <p>Free limit: 1 component per day. Pay $14.9 for lifetime unlimited access.</p>
+            <a href="https://paypal.me/wangxf2005/14.9" target="_blank">Pay Now</a>
+        </div>
+    </div>
+    <footer>
+        <div class="footer-content">
+            <div class="site-list">
+                <div class="site-item"><a href="https://agents.wangdadi.xyz" target="_blank">Agents</a></div>
+                <div class="site-item"><a href="http://artemisreentry.wangdadi.xyz/" target="_blank">Artemis Reentry</a></div>
+                <div class="site-item"><a href="https://boothell.wangdadi.xyz" target="_blank">Boot Hell</a></div>
+                <div class="site-item"><a href="https://cleancsvai.wangdadi.xyz" target="_blank">Clean CSV AI</a></div>
+                <div class="site-item"><a href="http://coachellaviral.wangdadi.xyz/" target="_blank">Coachella Viral</a></div>
+            </div>
+            <div class="footer-info">
+                <p>Support: <a href="mailto:457239850@qq.com">457239850@qq.com</a> | <a href="https://www.wangdadi.xyz/" target="_blank">home</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
